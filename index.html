@@ -953,7 +953,7 @@ body:not(.light-mode) #profitPanel #profitHistoryTable tbody tr:hover td{backgro
   try{localStorage.setItem(key,hidden?'1':'0')}catch(_){}
  });
 })();
-</script></body></html>`;const blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='نسخة_احتياطية_الوليد.doc';a.click();URL.revokeObjectURL(url);notice('تم تجهيز نسخة Word.')}catch(e){notice('تعذر إنشاء النسخة الاحتياطية: '+esc(e.message),true)}}
+<\/script></body></html>`;const blob=new Blob(['\ufeff',html],{type:'application/msword;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='نسخة_احتياطية_الوليد.doc';a.click();URL.revokeObjectURL(url);notice('تم تجهيز نسخة Word.')}catch(e){notice('تعذر إنشاء النسخة الاحتياطية: '+esc(e.message),true)}}
 
 async function showChangePassword(){
   if(!db) return notice('الاتصال بقاعدة البيانات غير جاهز.',true);
