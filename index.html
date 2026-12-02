@@ -878,10 +878,15 @@ try{
 const snapshot=await window.fetchAllCustomerFinancials();
 const clients=snapshot.clients,pay=snapshot.payments,sums=new Map();
 pay.forEach(p=>{const id=String(p.client_id),v=sums.get(id)||{due:0,paid:0};v.due+=money(p.amount_due);v.paid+=money(p.amount_paid);sums.set(id,v)});
-const regions=[...new Set(clients.map(c=>String(c.region||'').trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ar'));
+const normalizeRegionName=value=>String(value||'').normalize('NFKD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\s\u200e\u200fـ._-]+/g,'').toLowerCase();
+const isSanboRegion=value=>{const n=normalizeRegionName(value);return n.includes('صنبو')||n.includes('سنبو')||n.includes('صنبوه')||n.includes('صنبه')};
+const regionKey=value=>{const raw=String(value||'').trim();return isSanboRegion(raw)?'صنبو':normalizeRegionName(raw)};
+const regionNames=new Map();
+clients.forEach(c=>{const raw=String(c.region||'').trim();if(raw){const key=regionKey(raw);if(!regionNames.has(key))regionNames.set(key,key==='صنبو'?'صنبو':raw)}});
+const regions=[...regionNames.entries()].sort((a,b)=>a[1].localeCompare(b[1],'ar'));
 const hasNoRegion=clients.some(c=>!String(c.region||'').trim());
-const regionOptions='<option value="all">كل المناطق</option>'+(hasNoRegion?'<option value="none">بدون منطقة</option>':'')+regions.map(r=>'<option value="'+esc('r:'+r)+'">'+esc(r)+'</option>').join('');
-const selectedClients=()=>{const choice=$('totalsRegionFilter')?.value||'all';return clients.filter(c=>{const region=String(c.region||'').trim();return choice==='all'||(choice==='none'?!region:choice==='r:'+region)})};
+const regionOptions='<option value="all">كل المناطق</option>'+(hasNoRegion?'<option value="none">بدون منطقة</option>':'')+regions.map(([key,label])=>'<option value="'+esc('r:'+key)+'">'+esc(label)+'</option>').join('');
+const selectedClients=()=>{const choice=$('totalsRegionFilter')?.value||'all';return clients.filter(c=>{const region=String(c.region||'').trim();return choice==='all'||(choice==='none'?!region:choice==='r:'+regionKey(region))})};
 const totalsFor=list=>list.reduce((t,c)=>{const v=sums.get(String(c.id))||{due:0,paid:0};t.due+=v.due;t.paid+=v.paid;return t},{due:0,paid:0});
 const makeRows=list=>list.filter(c=>{const v=sums.get(String(c.id))||{due:0,paid:0};return v.due-v.paid>0.009}).map(c=>{const v=sums.get(String(c.id))||{due:0,paid:0};return `<tr><td>${esc(c.full_name)}</td><td>${esc(c.mobile)}</td><td>${esc(c.address||'—')}</td><td>${esc(c.region||'—')}</td><td>${fmt(v.due)}</td><td class="manual-paid">${v.paid>0.009?fmt(v.paid):''}</td><td>${fmt(v.due-v.paid)}</td></tr>`}).join('');
 const makePrintRows=list=>list.filter(c=>{const v=sums.get(String(c.id))||{due:0,paid:0};return v.due-v.paid>0.009}).map(c=>{const v=sums.get(String(c.id))||{due:0,paid:0};return `<tr><td>${esc(c.full_name)}</td><td>${esc(c.mobile)}</td><td>${esc(c.region||'—')}</td><td>${fmt(v.due)}</td><td class="manual-paid">${v.paid>0.009?fmt(v.paid):''}</td><td>${fmt(v.due-v.paid)}</td></tr>`}).join('');
