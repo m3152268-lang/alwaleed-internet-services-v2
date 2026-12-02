@@ -1612,3 +1612,27 @@ body.alw-sidebar-collapsed #app.wrap{margin-right:88px!important}
  if(location.hash==='#applications'){$('applicationsNav').click()}
 })();
 </script>
+
+<script id="alw-live-balance-visibility">
+(()=>{'use strict';
+ const card=document.querySelector('.p1-center-balance');
+ const amount=document.getElementById('welcomeTotalRemain');
+ const button=document.getElementById('toggleWelcomeBalance');
+ if(!card||!amount||!button)return;
+ const key='alw-hide-welcome-balance';
+ const apply=hidden=>{
+  card.classList.toggle('balance-is-hidden',hidden);
+  button.setAttribute('aria-pressed',String(hidden));
+  button.setAttribute('aria-label',hidden?'إظهار المبلغ':'إخفاء المبلغ');
+  button.textContent=hidden?'👁️ إظهار المبلغ':'🙈 إخفاء المبلغ';
+ };
+ let hidden=false;
+ try{hidden=localStorage.getItem(key)==='1'}catch(_){}
+ apply(hidden);
+ button.addEventListener('click',()=>{
+  hidden=!card.classList.contains('balance-is-hidden');
+  apply(hidden);
+  try{localStorage.setItem(key,hidden?'1':'0')}catch(_){}
+ });
+})();
+</script>
