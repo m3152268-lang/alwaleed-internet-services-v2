@@ -641,11 +641,12 @@ body:not(.light-mode) #app header.top>.actions button:hover{
  <div class="head"><h2>التقديمات</h2><span class="pill" id="applicationsCount">0 تقديم</span></div>
  <div class="actions" style="justify-content:flex-start;margin:12px 0">
   <button type="button" class="primary" id="addApplicationBtn">＋ إضافة تقديم جديد</button>
-  <button type="button" class="secondary" id="printApplicationsBtn">طباعة التقديمات</button>\n  <button type="button" class="secondary" id="shareAllApplicationsBtn">مشاركة الكل</button>
+  <button type="button" class="secondary" id="printApplicationsBtn">طباعة التقديمات</button>
+  <button type="button" class="secondary" id="shareAllApplicationsBtn">مشاركة الكل</button>
  </div>
  <div class="field"><label for="applicationsSearch">بحث بالاسم أو رقم البطاقة أو الموبايل</label><input id="applicationsSearch" type="search" placeholder="اكتب الاسم أو رقم البطاقة أو الموبايل"></div>
  <div id="applicationsMessage" class="notice">جارٍ تحميل التقديمات...</div>
- <div class="tablewrap"><table><thead><tr><th>الاسم</th><th>رقم البطاقة</th><th>تاريخ التعاقد</th><th>الموبايل الشخصي</th><th>مبلغ التعاقد</th><th>سعر الباقة</th><th>الإجراءات</th></tr></thead><tbody id="applicationsRows"><tr><td colspan="6">جارٍ التحميل...</td></tr></tbody></table></div>
+ <div class="tablewrap"><table><thead><tr><th>الاسم</th><th>رقم البطاقة</th><th>تاريخ التعاقد</th><th>الموبايل الشخصي</th><th>مبلغ التعاقد</th><th>سعر الباقة</th><th>الإجراءات</th></tr></thead><tbody id="applicationsRows"><tr><td colspan="7">جارٍ التحميل...</td></tr></tbody></table></div>
  <div class="global-card" style="margin-top:12px"><span>إجمالي مبالغ التعاقدات المعروضة</span><strong id="applicationsTotal">0.00 ج.م</strong></div>
 </section>
 <section id="overduePanel" class="panel"><div class="head"><h2>تنبيهات العملاء أصحاب الأرصدة غير المسددة</h2><span class="pill" id="overdueCount">0 عميل</span></div><p class="foot">يعرض العملاء الذين لديهم رصيد متبقٍ مسجل. قاعدة البيانات الحالية لا تحتوي على تاريخ استحقاق، لذلك لن نصف الرصيد بأنه متأخر زمنيًا دون تاريخ استحقاق محدد.</p><div id="overdueList" class="pro-customer-grid"><div class="empty">سجّل الدخول لعرض التنبيهات.</div></div></section>
