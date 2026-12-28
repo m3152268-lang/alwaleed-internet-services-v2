@@ -1212,7 +1212,23 @@ const db=window.alwaleedDb||window.db;if(!db)throw new Error('اتصال قاع�
 let clients=[],from=0,batch=1000;
 while(true){let r=await db.from('clients').select('id,full_name,mobile,landline,address,region,is_suspended,suspended_until').order('id').range(from,from+batch-1);if(r.error&&/is_suspended|suspended_until|column/i.test(r.error.message||''))r=await db.from('clients').select('id,full_name,mobile,landline,address,region').order('id').range(from,from+batch-1);if(r.error)throw r.error;const page=r.data||[];clients.push(...page);if(page.length<batch)break;from+=batch}
 let payments=[];const ids=clients.map(c=>c.id);
-for(let i=0;i<ids.length;i+=100){let paymentFrom=0;while(true){const r=await db.from('payments').select('client_id,amount_due,amount_paid,payment_date').in('client_id',ids.slice(i,i+100)).order('payment_date',{ascending:true}).range(paymentFrom,paymentFrom+999);if(r.error)throw r.error;const page=r.data||[];payments.push(...page);if(page.length<1000)break;paymentFrom+=1000}}
+// Fetch up to four client groups concurrently instead of waiting for every 100-client request serially.
+for(let i=0;i<ids.length;i+=400){
+  const groups=[];
+  for(let j=i;j<Math.min(i+400,ids.length);j+=100)groups.push(ids.slice(j,j+100));
+  const batches=await Promise.all(groups.map(async group=>{
+    const rows=[];let paymentFrom=0;
+    while(true){
+      const r=await db.from('payments').select('client_id,amount_due,amount_paid,payment_date').in('client_id',group).range(paymentFrom,paymentFrom+999);
+      if(r.error)throw r.error;
+      const page=r.data||[];rows.push(...page);
+      if(page.length<1000)break;
+      paymentFrom+=1000;
+    }
+    return rows;
+  }));
+  for(const batchRows of batches)payments.push(...batchRows);
+}
 return {clients,payments};
 }
 // إتاحة الدالة للسكريبت الرئيسي؛ كانت محصورة داخل IIFE ولا تصل إليها الصفحات الأخرى.
@@ -1235,6 +1251,14 @@ window.addEventListener('alw-payment-saved',()=>{financialSnapshotCache=null;fin
 window.addEventListener('alw-profit-saved',()=>loadDashboard());
 window.addEventListener('alw-profit-data-refreshed',()=>loadDashboard());
 async function loadDashboard(){const db=window.alwaleedDb;if(!db)return;try{if(sessionStorage.getItem('alw-local-locked')==='1')return}catch(_){}const {data:{user}}=await db.auth.getUser().catch(()=>({data:{user:null}}));if(!user)return;try{const snapshot=await window.fetchAllCustomerFinancials();customers=snapshot.clients.map(x=>({...x,is_suspended:!!x.is_suspended}));paymentRows=snapshot.payments;const pr=await db.from('daily_profit_entries').select('entry_date,income,expenses,notes').order('entry_date',{ascending:false}).limit(1000);profitRows=pr.error?[]:(pr.data||[]);renderCustomerCards();renderOverdue();renderDashboardCharts();if(dashboardFirstLoad){toast('تم تسجيل الدخول وتجهيز لوحة التحكم بنجاح.');dashboardFirstLoad=false}}catch(err){console.warn('Dashboard widgets unavailable',err.message||err);toast('تعذر تحديث بعض بطاقات الإحصاء؛ راجع الاتصال والصلاحيات.')}}
+// Coalesce overlapping dashboard refreshes (login, payment, and profit events).
+const loadDashboardUncached=loadDashboard;
+let dashboardLoadPromise=null;
+loadDashboard=async function(){
+  if(dashboardLoadPromise)return dashboardLoadPromise;
+  dashboardLoadPromise=loadDashboardUncached().finally(()=>{dashboardLoadPromise=null});
+  return dashboardLoadPromise;
+};
 function profitCellNumber(row,index){const raw=String(row.cells?.[index]?.textContent||'').replace(/,/g,'');const match=raw.match(/-?\d+(?:\.\d+)?/);return match?Number(match[0]):0} function filteredProfitRows(){const from=$('profitFilterFrom')?.value||'',to=$('profitFilterTo')?.value||'',q=($('profitFilterText')?.value||'').toLowerCase(),type=$('profitFilterType')?.value||'all';return [...document.querySelectorAll('#profitHistoryBody tr')].filter(tr=>tr.cells.length>=5).filter(tr=>{const date=tr.cells[0].textContent.trim(),inc=profitCellNumber(tr,1),exp=profitCellNumber(tr,2),net=inc-exp,notes=tr.cells[4].textContent.toLowerCase();return(!from||date>=from)&&(!to||date<=to)&&(!q||notes.includes(q))&&(type==='all'||(type==='income'&&inc>0)||(type==='expense'&&exp>0)||(type==='positive'&&net>0)||(type==='negative'&&net<0))})}
 function applyProfitFilters(){const body=$('profitHistoryBody');if(!body)return;const rows=[...body.querySelectorAll('tr')];const visible=filteredProfitRows();rows.forEach(tr=>{tr.hidden=tr.cells.length>=5&&!visible.includes(tr)});const ordered=visible.slice().reverse(),dates=ordered.map(r=>r.cells[0].textContent.trim());const income=ordered.map(r=>Number(r.dataset.income)||0),expenses=ordered.map(r=>Number(r.dataset.expenses)||0);const ti=income.reduce((a,v)=>a+v,0),te=expenses.reduce((a,v)=>a+v,0);/* لا تغيّر إجماليات كل السجلات عند استخدام الفلاتر؛ تظل الإجماليات العامة ثابتة */canvasChart('profitHistoryChart',dates.map(d=>d.slice(5)),[{values:income},{values:expenses},{values:income.map((v,i)=>v-expenses[i])}])}
 ['dashCustomerSearch','dashCustomerState','dashCustomerSort'].forEach(id=>$(id)?.addEventListener('input',renderCustomerCards));['profitFilterFrom','profitFilterTo','profitFilterText','profitFilterType'].forEach(id=>$(id)?.addEventListener('input',applyProfitFilters));
