@@ -1810,3 +1810,71 @@ body.alw-sidebar-collapsed #app>.top>.actions button.nav-current:after{right:-9p
  const match=buttons.find(x=>x.id===map[initial]);if(match)setActive(match);
 })();
 </script>
+
+<style id="alwaleed-sidebar-premium-polish-2027">
+/* Premium visual refinement only; no application logic or data access changes. */
+#app>.top>.actions{
+  width:264px!important;
+  padding:18px 14px 16px!important;
+  border:1px solid #354762!important;
+  border-radius:24px!important;
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(212,177,105,.13),transparent 34%),
+    linear-gradient(160deg,#152338 0%,#0b1422 58%,#101b2b 100%)!important;
+  box-shadow:0 22px 65px rgba(5,12,23,.38),inset 0 1px 0 rgba(255,255,255,.055)!important;
+}
+#app.wrap{margin-right:296px!important}
+#app>.top>.actions:before{
+  content:"ALWALEED  /  INTERNET SERVICES";
+  order:-4;
+  display:block;
+  padding:13px 11px 15px;
+  margin:0 0 4px;
+  border-bottom:1px solid rgba(213,184,126,.22);
+  color:#e6cb91;
+  font-size:11px;
+  font-weight:900;
+  letter-spacing:1.05px;
+  text-align:center;
+  white-space:normal;
+}
+#app>.top>.actions button{
+  min-height:45px!important;
+  border-radius:13px!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+#app>.top>.actions button:hover{
+  transform:translateX(-2px)!important;
+  background:linear-gradient(100deg,rgba(216,184,119,.13),rgba(255,255,255,.035))!important;
+  border-color:rgba(216,184,119,.22)!important;
+}
+#app>.top>.actions button.nav-current{
+  background:linear-gradient(100deg,rgba(216,184,119,.22),rgba(216,184,119,.055))!important;
+  border-color:rgba(225,194,129,.48)!important;
+  box-shadow:inset 0 0 0 1px rgba(225,194,129,.07),0 7px 20px rgba(0,0,0,.13)!important;
+}
+#app>.top>.actions button.nav-current:before{
+  background:linear-gradient(145deg,#e8d19e,#b58d4b)!important;
+  color:#152238!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.18);
+}
+#app>.top>.actions button:focus-visible,#alwSidebarToggle:focus-visible{
+  outline:2px solid #e9cf96!important;
+  outline-offset:3px!important;
+}
+#app>.top>.actions::-webkit-scrollbar{width:6px}
+#app>.top>.actions::-webkit-scrollbar-thumb{background:#52647b;border-radius:9px}
+#alwSidebarToggle{
+  background:linear-gradient(145deg,#263b55,#17263a)!important;
+  border-color:#64738a!important;
+  box-shadow:0 4px 13px rgba(0,0,0,.2)!important;
+}
+body.alw-sidebar-collapsed #app.wrap{margin-right:112px!important}
+@media(max-width:760px){
+  #app.wrap{margin-right:0!important}
+  #app>.top>.actions{width:auto!important}
+  #app>.top>.actions:before{font-size:10px;padding:8px;margin-bottom:0}
+  #app>.top>.actions button:hover{transform:none!important}
+  body.alw-sidebar-collapsed #app.wrap{margin-right:0!important}
+}
+</style>
