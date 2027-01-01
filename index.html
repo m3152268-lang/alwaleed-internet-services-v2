@@ -348,6 +348,42 @@ body.nav-my-we #app>*:not(#myWePanel){display:none!important}
 body.nav-my-we #app{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
 body.nav-my-we #app #myWePanel{display:block!important;position:relative;min-height:100vh;margin:0!important;padding:clamp(18px,4vw,42px)!important;border:0!important;border-radius:0!important;background:var(--panel)!important;box-shadow:none!important}
 body.nav-my-we #myWePanel .my-we-page-inner{width:min(1050px,100%);margin:0 auto}
+
+/* ALWALEED SIDEBAR NAVIGATION — isolated layout layer */
+@media (min-width: 901px){
+ #app.wrap{max-width:none;width:auto;margin:0 278px 0 0;padding:22px 26px 30px}
+ #app>header.top{position:fixed;z-index:50;top:0;right:0;bottom:0;width:258px;height:100vh;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:20px;padding:24px 16px;background:linear-gradient(165deg,#142238 0%,#0b1422 72%,#09101b 100%);border-left:1px solid #34465e;box-shadow:-12px 0 36px #0003}
+ #app>header.top .brand{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:8px 4px 20px;border-bottom:1px solid #ffffff18}
+ #app>header.top .brand h1{font-size:22px;line-height:1.5;color:#f3e7ca;text-shadow:none}
+ #app>header.top .brand p{font-size:12px;margin:4px 0 0;color:#aebdd0}
+ #app>header.top .logo{width:62px;height:62px;display:grid;place-items:center;border-radius:18px;background:linear-gradient(145deg,#f0d7a0,#b68b43);color:#142033;padding:10px}
+ #app>header.top .actions{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;flex-wrap:nowrap;gap:6px;overflow-y:auto;min-height:0;padding:0 2px 12px}
+ #app>header.top .actions .status{order:-2;text-align:center;margin:0 0 8px;border-radius:10px;background:#ffffff0b;border-color:#ffffff20;color:#d9b873}
+ #app>header.top .actions button{width:100%;min-height:43px;display:flex;align-items:center;gap:12px;text-align:right;padding:10px 13px;border-radius:11px;background:transparent!important;border:1px solid transparent!important;color:#dce5f1!important;box-shadow:none!important;transform:none!important;font-size:15px!important}
+ #app>header.top .actions button:before{width:23px;flex:0 0 23px;text-align:center;font-size:17px;opacity:.95}
+ #app>header.top .actions button:hover{background:#ffffff0d!important;border-color:#ffffff12!important}
+ #app>header.top .actions #homeNav:before{content:"⌂"} #app>header.top .actions #login:before{content:"↪"}
+ #app>header.top .actions #allClientsButton:before{content:"♙"} #app>header.top .actions #addClientNav:before{content:"♧"}
+ #app>header.top .actions #profitNav:before{content:"▥"} #app>header.top .actions #summaryNav:before{content:"▤"}
+ #app>header.top .actions #totalsButton:before{content:"∑"} #app>header.top .actions #auditButton:before{content:"◷"}
+ #app>header.top .actions #themeToggle:before{content:"◐"} #app>header.top .actions #logout:before{content:"⇥"}
+ #app>header.top .actions #customerCardsNav:before{content:"▣"} #app>header.top .actions #overdueNav:before{content:"◉"}
+ #app>header.top .actions #faultsNav:before{content:"⚒"} #app>header.top .actions #shipmentsNav:before{content:"⇄"}
+ #app>header.top .actions #applicationsNav:before{content:"▧"} #app>header.top .actions #myWeNav:before{content:"◉"}
+ body.nav-home #app>header.top #homeNav,body.nav-profit #app>header.top #profitNav,body.nav-summary #app>header.top #summaryNav,body.nav-overdue #app>header.top #overdueNav,body.nav-customers #app>header.top #customerCardsNav,body.nav-faults #app>header.top #faultsNav,body.nav-shipments #app>header.top #shipmentsNav,body.nav-applications #app>header.top #applicationsNav,body.nav-my-we #app>header.top #myWeNav{background:linear-gradient(135deg,#e8cb8a,#c5a15d)!important;color:#172033!important;font-weight:800}
+ #app>header.top .actions button.hidden{display:none!important}
+}
+@media (max-width:900px){
+ #app.wrap{width:100%;margin:0;padding:12px}
+ #app>header.top{position:relative;top:auto;right:auto;bottom:auto;width:100%;height:auto;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:14px;border:1px solid #34465e;border-radius:18px;background:linear-gradient(145deg,#142238,#0b1422);box-shadow:0 12px 30px #0002}
+ #app>header.top .brand{justify-content:center;text-align:center}
+ #app>header.top .brand h1{font-size:clamp(21px,4vw,28px);color:#f3e7ca}
+ #app>header.top .brand p{font-size:13px}
+ #app>header.top .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;width:100%}
+ #app>header.top .actions .status{grid-column:1/-1;text-align:center}
+ #app>header.top .actions button{min-height:42px;padding:9px 8px;font-size:14px!important}
+}
+@media print{#app>header.top{display:none!important}#app.wrap{margin:0!important;padding:0!important}}
 </style><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>window.ALWALEED_CONFIG={url:"https://mecjmsuiilirgljnwhoq.supabase.co",anonKey:"sb_publishable_Wj1g27v7pVVEMa3HEfwZmw_1mYGOGa9"};</script><style>
 
 /* إصلاحات المستخدم: ترتيب القائمة، زر الوضع الداكن أسفلها، وإلغاء الإطار الأسود عند الطباعة */
