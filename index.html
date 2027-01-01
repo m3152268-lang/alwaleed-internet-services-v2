@@ -1761,3 +1761,52 @@ body.alw-sidebar-collapsed #app.wrap{margin-right:88px!important}
  render();
 })();
 </script>
+
+<style id="alwaleed-sidebar-redesign-2027">
+/* Sidebar redesign: fixed navigation rail, clear hierarchy and responsive collapse */
+#app.wrap{max-width:none;width:auto;margin:0 278px 0 0;padding:22px 26px 30px 26px;transition:margin .25s ease}
+#app>.top{display:block;min-height:78px;margin:0 0 18px}
+#app>.top>.brand{min-height:70px;padding:8px 4px}
+#app>.top>.brand .logo{width:58px;height:58px;display:grid;place-items:center;border-radius:17px;box-shadow:0 8px 24px #0002}
+#app>.top>.brand h1{font-size:clamp(24px,2.2vw,34px)}
+#app>.top>.actions{position:fixed;z-index:900;top:12px;right:12px;bottom:12px;width:246px;padding:16px 13px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:7px;overflow-y:auto;overflow-x:hidden;flex-wrap:nowrap;border:1px solid #34465e;border-radius:22px;background:linear-gradient(165deg,#111d2d 0%,#0b1320 100%);box-shadow:0 18px 55px #0005;backdrop-filter:blur(16px)}
+#app>.top>.actions #status{order:-2;display:block;text-align:center;margin:0 0 9px;padding:11px 8px;border-radius:12px;background:#d9b87316;border-color:#d9b87355;color:#e8d19d;font-weight:800}
+#app>.top>.actions button{position:relative;width:100%;min-height:43px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:9px 12px!important;border-radius:12px!important;text-align:right;font-size:15px!important;font-weight:700;white-space:nowrap;color:#dce6f3!important;background:transparent!important;border:1px solid transparent!important;box-shadow:none!important;transform:none!important}
+#app>.top>.actions button:hover{background:#26364c!important;border-color:#435875!important;box-shadow:0 5px 15px #0003!important}
+#app>.top>.actions button.nav-current{background:linear-gradient(110deg,#d9b8732b,#d9b8730b)!important;border-color:#d9b87370!important;color:#f4dca7!important}
+#app>.top>.actions button.nav-current:after{content:"";position:absolute;right:-1px;top:8px;bottom:8px;width:3px;border-radius:4px;background:#d9b873}
+#app>.top>.actions button:before{content:var(--nav-icon,"◆");display:inline-grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:8px;background:#d9b87318;color:#e5c783;font-size:16px;line-height:1}
+#homeNav{--nav-icon:"⌂"}#login{--nav-icon:"↪"}#allClientsButton{--nav-icon:"♙"}#addClientNav{--nav-icon:"＋"}#profitNav{--nav-icon:"＄"}#summaryNav{--nav-icon:"▤"}#totalsButton{--nav-icon:"∑"}#auditButton{--nav-icon:"◷"}#themeToggle{--nav-icon:"◐"}#logout{--nav-icon:"⇥"}#customerCardsNav{--nav-icon:"▣"}#overdueNav{--nav-icon:"♧"}#faultsNav{--nav-icon:"⚒"}#shipmentsNav{--nav-icon:"⇧"}#applicationsNav{--nav-icon:"▦"}#myWeNav{--nav-icon:"⌁"}
+#alwSidebarToggle{order:-3!important;align-self:flex-start!important;width:42px!important;min-width:42px!important;height:38px!important;min-height:38px!important;justify-content:center!important;margin:0 0 3px!important;padding:5px!important;border:1px solid #45566e!important;border-radius:11px!important;background:#1b2a3d!important;color:#f0d7a0!important;font-size:20px!important}
+body.alw-sidebar-collapsed #app.wrap{margin-right:104px!important}
+body.alw-sidebar-collapsed #app>.top>.actions{width:78px!important;padding:13px 9px!important;align-items:center!important}
+body.alw-sidebar-collapsed #app>.top>.actions #status{display:none!important}
+body.alw-sidebar-collapsed #app>.top>.actions button:not(#alwSidebarToggle){justify-content:center!important;width:54px!important;height:46px!important;min-height:46px!important;padding:7px!important;font-size:0!important;gap:0!important}
+body.alw-sidebar-collapsed #app>.top>.actions button:not(#alwSidebarToggle):before{font-size:19px!important;flex-basis:27px!important}
+body.alw-sidebar-collapsed #app>.top>.actions button.nav-current:after{right:-9px}
+@media(max-width:760px){
+ #app.wrap{margin-right:0!important;padding:14px!important}
+ #app>.top{padding-right:0}
+ #app>.top>.actions{top:auto;right:8px;bottom:8px;left:8px;width:auto;height:auto;max-height:min(54vh,430px);padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;border-radius:17px}
+ #app>.top>.actions #status{grid-column:1/-1;margin:0;padding:6px}
+ #app>.top>.actions button{min-height:39px!important;font-size:13px!important;padding:7px 8px!important;gap:7px}
+ #alwSidebarToggle{position:absolute!important;top:9px;left:9px;z-index:2}
+ body.alw-sidebar-collapsed #app>.top>.actions{width:auto!important;right:8px;left:8px;bottom:8px;top:auto;height:58px;max-height:58px;display:flex;flex-direction:row;justify-content:flex-start;overflow-x:auto;overflow-y:hidden;padding:7px!important}
+ body.alw-sidebar-collapsed #app>.top>.actions #status{display:none!important}
+ body.alw-sidebar-collapsed #app>.top>.actions button:not(#alwSidebarToggle){flex:0 0 43px!important;width:43px!important;height:43px!important;min-height:43px!important;font-size:0!important}
+ body.alw-sidebar-collapsed #app>.top>.actions #alwSidebarToggle{flex:0 0 42px!important}
+}
+@media(prefers-reduced-motion:reduce){#app.wrap,#app>.top>.actions{transition:none!important}}
+</style>
+<script id="alwaleed-sidebar-redesign-behavior-2027">
+(()=>{'use strict';
+ const app=document.getElementById('app');if(!app)return;
+ const ids=['homeNav','login','allClientsButton','addClientNav','profitNav','summaryNav','totalsButton','auditButton','themeToggle','logout','customerCardsNav','overdueNav','faultsNav','shipmentsNav','applicationsNav','myWeNav'];
+ const buttons=ids.map(id=>document.getElementById(id)).filter(Boolean);
+ const setActive=button=>{buttons.forEach(x=>{x.classList.toggle('nav-current',x===button);if(x===button)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')})};
+ buttons.forEach(button=>{button.addEventListener('click',()=>setActive(button));button.title=button.textContent.trim()});
+ const initial=location.hash;
+ const map={'#home':'homeNav','#profit':'profitNav','#summary':'summaryNav','#overdue':'overdueNav','#customers':'customerCardsNav'};
+ const match=buttons.find(x=>x.id===map[initial]);if(match)setActive(match);
+})();
+</script>
